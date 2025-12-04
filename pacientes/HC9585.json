@@ -1,0 +1,31 @@
+{
+    "nombres": "JOHANN",
+    "apellidos": "LAGLA",
+    "cedula": "0551196702",
+    "edad": 34,
+    "telefono_emergencia": "+593983066165",
+    "diagnostico": "Cirugía de fractura de clavícula",
+    "fecha_alta": "2025-11-27",
+    "cirugia_tipo": "clavicula",
+    "medicamentos": [
+        {
+            "nombre": "amoxilina",
+            "dosis": "500mg",
+            "frecuencia_horas": 8,
+            "duracion_dias": 7
+        }
+    ],
+    "codigo_acceso": "HC9585",
+    "fecha_registro": "2025-11-27T08:52:48.723624",
+    "historial_sintomas": [
+        {
+            "fecha": "2025-11-27 08:54",
+            "dolor": 8,
+            "temperatura": 40.0,
+            "sintomas": [
+                "nauseas"
+            ],
+            "observaciones": "Me dduele algo"
+        }
+    ]
+}

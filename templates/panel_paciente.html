@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mi Panel ✨ - CareCompanion</title>
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-XXXXXXXXXX");
+    </script>
+    <style>
+      /* --- TUS ESTILOS ORIGINALES (INTACTOS) --- */
+      :root {
+        --primary-blue: #0067a3;
+        --primary-dark: #004a7c;
+        --primary-light: #4dabf5;
+        --secondary-green: #28a745;
+        --secondary-teal: #17a2b8;
+        --accent-danger: #e63946;
+        --accent-warning: #ffb703;
+        --bg-main: #f4f6f9;
+        --bg-white: #ffffff;
+        --bg-chat: #f0f2f5;
+        --text-primary: #2c3e50;
+        --text-secondary: #6c757d;
+        --border-color: #e9ecef;
+        --shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.08);
+        --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial, sans-serif;
+        background: var(--bg-main);
+        color: var(--text-primary);
+        height: 100vh;
+        overflow: hidden;
+      }
+      .container {
+        display: flex;
+        height: 100vh;
+      }
+
+      /* SIDEBAR */
+      .sidebar {
+        width: 300px;
+        background: linear-gradient(
+          160deg,
+          var(--primary-dark) 0%,
+          var(--primary-blue) 100%
+        );
+        color: white;
+        padding: 30px 20px;
+        display: flex;
+        flex-direction: column;
+        box-shadow: 4px 0 20px rgba(0, 0, 0, 0.1);
+        z-index: 10;
+      }
+      .brand-logo {
+        text-align: center;
+        font-size: 1.4em;
+        font-weight: 800;
+        margin-bottom: 30px;
+        letter-spacing: 1px;
+        color: rgba(255, 255, 255, 0.95);
+      }
+      .patient-card {
+        background: rgba(255, 255, 255, 0.15);
+        padding: 20px;
+        border-radius: 18px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(5px);
+        margin-bottom: 30px;
+      }
+      .patient-card h2 {
+        font-size: 1.3em;
+        margin-bottom: 10px;
+        font-weight: 700;
+      }
+      .cirugia-badge {
+        display: inline-block;
+        background: rgba(0, 0, 0, 0.2);
+        padding: 6px 14px;
+        border-radius: 20px;
+        font-weight: 600;
+        font-size: 0.85em;
+        margin-bottom: 15px;
+      }
+      .patient-info-item {
+        margin: 6px 0;
+        font-size: 0.9em;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        opacity: 0.9;
+      }
+      .dias-post-alta {
+        margin-top: 15px;
+        padding-top: 15px;
+        border-top: 1px solid rgba(255, 255, 255, 0.3);
+        font-size: 1.1em;
+        text-align: center;
+        font-weight: 700;
+        color: #fff;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 10px;
+        padding: 10px;
+      }
+
+      .menu-nav {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        overflow-y: auto;
+      }
+      .menu-btn {
+        background: transparent;
+        border: none;
+        padding: 15px 20px;
+        border-radius: 14px;
+        color: rgba(255, 255, 255, 0.8);
+        font-size: 1em;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        transition: all 0.25s ease;
+        text-align: left;
+        font-weight: 500;
+      }
+      .menu-btn:hover {
+        background: rgba(255, 255, 255, 0.1);
+        color: white;
+        transform: translateX(5px);
+      }
+      .menu-btn.active {
+        background: white;
+        color: var(--primary-blue);
+        font-weight: 700;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      }
+      .menu-icon {
+        font-size: 1.4em;
+      }
+      .btn-logout {
+        background: rgba(230, 57, 70, 0.2);
+        border: 1px solid rgba(230, 57, 70, 0.5);
+        color: #ffcccc;
+        margin-top: 20px;
+      }
+      .btn-logout:hover {
+        background: rgba(230, 57, 70, 0.4);
+      }
+
+      /* MAIN AREA */
+      .main-area {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        background: var(--bg-main);
+      }
+      .header {
+        background: white;
+        padding: 20px 40px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: var(--shadow-sm);
+        z-index: 5;
+      }
+      .header h1 {
+        font-size: 1.8em;
+        color: var(--primary-dark);
+        font-weight: 800;
+      }
+      .status-badge {
+        padding: 10px 24px;
+        border-radius: 30px;
+        font-weight: 700;
+        font-size: 0.95em;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+      }
+      .status-normal {
+        background: #d4edda;
+        color: #155724;
+        border: 1px solid #c3e6cb;
+      }
+      .status-alerta {
+        background: #fff3cd;
+        color: #856404;
+        border: 1px solid #ffeeba;
+      }
+
+      .content {
+        flex: 1;
+        overflow-y: auto;
+        padding: 30px 40px;
+        max-width: 1200px;
+        margin: 0 auto;
+        width: 100%;
+      }
+      .content-section {
+        display: none;
+      }
+      .content-section.active {
+        display: block;
+        animation: fadeIn 0.4s ease-out;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      /* CHAT */
+      .chat-container {
+        background: white;
+        border-radius: 20px;
+        height: calc(100vh - 160px);
+        display: flex;
+        flex-direction: column;
+        box-shadow: var(--shadow-lg);
+        overflow: hidden;
+        border: 1px solid var(--border-color);
+      }
+      .chat-messages {
+        flex: 1;
+        overflow-y: auto;
+        padding: 30px;
+        background: var(--bg-chat);
+      }
+      .message {
+        margin-bottom: 24px;
+        display: flex;
+        align-items: flex-end;
+        animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      }
+      @keyframes popIn {
+        from {
+          transform: scale(0.9);
+          opacity: 0;
+        }
+        to {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+      .message.user {
+        flex-direction: row-reverse;
+      }
+      .avatar {
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5em;
+        background: white;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        margin: 0 12px;
+        flex-shrink: 0;
+      }
+      .message.user .avatar {
+        background: var(--primary-light);
+        color: white;
+      }
+      .message.assistant .avatar {
+        background: white;
+        color: var(--primary-blue);
+        border: 2px solid var(--primary-blue);
+      }
+      .message-bubble {
+        max-width: 80%;
+        padding: 16px 22px;
+        border-radius: 20px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        line-height: 1.5;
+        font-size: 1.05em;
+        position: relative;
+      }
+      .message.assistant .message-bubble {
+        background: white;
+        border-top-left-radius: 4px;
+        color: var(--text-primary);
+      }
+      .message.user .message-bubble {
+        background: var(--primary-blue);
+        color: white;
+        border-top-right-radius: 4px;
+      }
+      .message-time {
+        font-size: 0.75em;
+        opacity: 0.7;
+        margin-top: 5px;
+        text-align: right;
+      }
+
+      .quick-actions {
+        padding: 15px 20px;
+        background: white;
+        border-top: 1px solid var(--border-color);
+        display: flex;
+        gap: 10px;
+        overflow-x: auto;
+        white-space: nowrap;
+        scrollbar-width: none;
+      }
+      .quick-btn {
+        background: var(--bg-chat);
+        border: 1px solid transparent;
+        padding: 10px 18px;
+        border-radius: 20px;
+        cursor: pointer;
+        font-weight: 600;
+        color: var(--text-secondary);
+        transition: all 0.2s;
+        font-size: 0.9em;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .quick-btn:hover {
+        background: #e3f2fd;
+        color: var(--primary-blue);
+        border-color: #bbdefb;
+        transform: translateY(-2px);
+      }
+
+      .chat-input-area {
+        padding: 20px 30px;
+        background: white;
+        display: flex;
+        gap: 15px;
+        border-top: 1px solid var(--border-color);
+      }
+      .chat-input-area input {
+        flex: 1;
+        padding: 15px 25px;
+        border: 2px solid var(--border-color);
+        border-radius: 30px;
+        font-size: 1em;
+        transition: border-color 0.3s;
+      }
+      .chat-input-area input:focus {
+        outline: none;
+        border-color: var(--primary-blue);
+      }
+      .btn-primary {
+        background: var(--primary-blue);
+        color: white;
+        border: none;
+        padding: 0 30px;
+        border-radius: 30px;
+        font-weight: 700;
+        cursor: pointer;
+        box-shadow: 0 4px 15px rgba(0, 103, 163, 0.3);
+        transition: transform 0.2s;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .btn-primary:hover {
+        transform: scale(1.05);
+        background: var(--primary-dark);
+      }
+      .btn-primary:disabled {
+        background: #ccc;
+        cursor: not-allowed;
+        transform: none;
+        box-shadow: none;
+      }
+
+      .panel-card {
+        background: white;
+        padding: 40px;
+        border-radius: 24px;
+        box-shadow: var(--shadow-lg);
+        max-width: 800px;
+        margin: 0 auto;
+      }
+      .panel-card h3 {
+        color: var(--primary-dark);
+        font-size: 1.8em;
+        margin-bottom: 30px;
+        text-align: center;
+      }
+
+      .pain-container {
+        text-align: center;
+        margin-bottom: 30px;
+      }
+      .pain-faces {
+        display: flex;
+        justify-content: space-between;
+        font-size: 2em;
+        margin-bottom: 10px;
+        padding: 0 10px;
+      }
+      .pain-value {
+        font-size: 4em;
+        font-weight: 800;
+        color: var(--primary-blue);
+        margin: 10px 0;
+      }
+      .pain-slider {
+        width: 100%;
+        height: 15px;
+        border-radius: 10px;
+        background: linear-gradient(
+          90deg,
+          #28a745 0%,
+          #ffc107 50%,
+          #dc3545 100%
+        );
+        -webkit-appearance: none;
+        outline: none;
+      }
+      .pain-slider::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: white;
+        border: 4px solid var(--text-primary);
+        cursor: pointer;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+      }
+
+      .form-group {
+        margin-bottom: 25px;
+      }
+      .form-group label {
+        display: block;
+        margin-bottom: 10px;
+        font-weight: 600;
+        color: var(--text-secondary);
+      }
+      .form-group input[type="number"],
+      .form-group textarea {
+        width: 100%;
+        padding: 15px;
+        border-radius: 12px;
+        border: 1px solid var(--border-color);
+        font-size: 1em;
+        background: var(--bg-main);
+      }
+
+      .medicamento-item {
+        background: white;
+        padding: 20px;
+        border-radius: 16px;
+        margin-bottom: 15px;
+        border: 1px solid var(--border-color);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+      }
+      .med-icon {
+        font-size: 2em;
+        margin-right: 15px;
+        background: #e3f2fd;
+        padding: 10px;
+        border-radius: 50%;
+      }
+      .med-info {
+        flex: 1;
+      }
+
+      /* === NUEVOS ESTILOS AGREGADOS (FUNCIONALIDAD) === */
+
+      /* 1. Checkboxes Estilizados para Síntomas */
+      .sintomas-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 15px;
+        margin-bottom: 15px;
+      }
+      .check-card {
+        background: var(--bg-main);
+        border: 2px solid var(--border-color);
+        padding: 15px;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: 0.2s;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .check-card:hover {
+        border-color: var(--primary-light);
+        background: #f0f7ff;
+      }
+      .check-card input[type="checkbox"] {
+        transform: scale(1.3);
+        accent-color: var(--primary-blue);
+        cursor: pointer;
+      }
+      .check-card label {
+        cursor: pointer;
+        font-weight: 500;
+        color: var(--text-primary);
+        user-select: none;
+        flex: 1;
+      }
+
+      /* 2. Tarjetas de Información Médica (Modulo Info) */
+      .info-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 20px;
+      }
+      .stat-card {
+        background: #f8f9fa;
+        border-left: 5px solid var(--primary-blue);
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        transition: transform 0.2s;
+        margin-bottom: 15px;
+      }
+      .stat-card:hover {
+        transform: translateX(5px);
+        background: #ffffff;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      }
+      .stat-card.featured {
+        grid-column: 1 / -1;
+        background: #e3f2fd;
+        border-color: #004a7c;
+      }
+      .stat-card h4 {
+        color: var(--primary-dark);
+        margin-bottom: 10px;
+        text-transform: uppercase;
+        font-weight: 700;
+      }
+      .stat-card p {
+        color: var(--text-secondary);
+        line-height: 1.6;
+        white-space: pre-line;
+      }
+      /* 3. Estilos del Reporte (Tablas y Conclusiones - MEJORADO TIPO EXCEL) */
+      .reporte-hoja {
+        background: white;
+        padding: 30px;
+        max-width: 900px;
+        margin: 0 auto;
+      }
+
+      .report-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 15px 0;
+        font-size: 0.95em;
+        border: 1px solid #ddd; /* Borde exterior */
+      }
+
+      .report-table th {
+        background-color: #0067a3 !important; /* Cabecera azul oscuro */
+        color: white !important;
+        padding: 12px;
+        text-align: left;
+        border: 1px solid #005a8e; /* Bordes internos cabecera */
+        font-weight: 600;
+      }
+
+      .report-table td {
+        padding: 10px;
+        border: 1px solid #ddd; /* Bordes internos celdas */
+        color: #333;
+      }
+
+      .report-table tr:nth-child(even) {
+        background-color: #f9f9f9; /* Filas alternas */
+      }
+
+      .conclusion-box {
+        padding: 15px;
+        border-radius: 8px;
+        margin: 15px 0;
+        font-weight: 500;
+        border: 1px solid transparent;
+      }
+      .conclusion-box.normal {
+        background: #d4edda;
+        color: #155724;
+        border-color: #c3e6cb;
+      }
+      .conclusion-box.alerta {
+        background: #fff3cd;
+        color: #856404;
+        border-color: #ffeeba;
+      }
+
+      .stats-resumen {
+        list-style: none;
+        padding: 0;
+        display: flex;
+        gap: 15px;
+        margin-bottom: 15px;
+        flex-wrap: wrap;
+      }
+      .stats-resumen li {
+        background: #f8f9fa;
+        padding: 8px 15px;
+        border-radius: 15px;
+        font-size: 0.9em;
+        border: 1px solid #dee2e6;
+      }
+
+      /* 4. Botón Imprimir */
+      .print-btn {
+        background: #2c3e50;
+        color: white;
+        width: 100%;
+        padding: 15px;
+        border: none;
+        border-radius: 10px;
+        font-weight: bold;
+        font-size: 1.1em;
+        cursor: pointer;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        margin-top: 20px;
+        transition: background 0.3s;
+      }
+      .print-btn:hover {
+        background: #1a252f;
+      }
+
+      /* Responsive */
+      @media (max-width: 900px) {
+        .sidebar {
+          width: 80px;
+          padding: 20px 10px;
+        }
+        .patient-card,
+        .brand-logo span,
+        .menu-btn span {
+          display: none;
+        }
+        .menu-btn {
+          justify-content: center;
+          font-size: 1.5em;
+          padding: 15px;
+        }
+        .brand-logo::before {
+          content: "🏥";
+          font-size: 2em;
+        }
+        .header {
+          padding: 15px;
+        }
+        .chat-container {
+          height: calc(100vh - 140px);
+        }
+      }
+
+      /* Estilos de Impresión */
+      @media print {
+        body {
+          background: white;
+          height: auto;
+          overflow: visible;
+        }
+        /* Ocultar elementos no imprimibles */
+        .sidebar,
+        .header,
+        .chat-input-area,
+        .quick-actions,
+        .menu-nav,
+        .print-btn,
+        .btn-primary,
+        .pain-container,
+        .form-group {
+          display: none !important;
+        }
+
+        .container {
+          display: block;
+          height: auto;
+        }
+        .main-area,
+        .content {
+          margin: 0;
+          padding: 0;
+          overflow: visible;
+        }
+        .content-section {
+          display: none;
+        }
+        /* Mostrar solo la sección de reporte */
+        #reporte-section {
+          display: block !important;
+        }
+        .panel-card {
+          box-shadow: none;
+          border: none;
+          padding: 0;
+          max-width: 100%;
+        }
+        #printableArea {
+          padding: 0;
+          width: 100%;
+        }
+
+        /* Forzar impresión de colores de fondo en tablas */
+        .report-table th {
+          background-color: #0067a3 !important;
+          color: white !important;
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+        }
+        .report-table tr:nth-child(even) {
+          background-color: #f9f9f9 !important;
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="sidebar">
+        <div class="brand-logo">🏥 <span>CareCompanion</span></div>
+
+        <div class="patient-card">
+          <h2 id="nombreCompleto">Cargando...</h2>
+          <div class="cirugia-badge" id="cirugiaBadge">⏳ ...</div>
+          <div class="patient-info-item">
+            <span>🎂</span> <strong id="edadPaciente">-</strong> años
+          </div>
+          <div class="patient-info-item">
+            <span>🔑</span> <strong id="codigoAcceso">-</strong>
+          </div>
+          <div class="patient-info-item">
+            <span>📅</span> Alta: <strong id="fechaAltaPaciente">-</strong>
+          </div>
+          <div class="dias-post-alta">
+            🗓️ Día <span id="diasPostAlta">-</span>
+          </div>
+        </div>
+
+        <nav class="menu-nav">
+          <button class="menu-btn active" onclick="showSection('chat',event)">
+            <span class="menu-icon">💬</span> <span>Chat Asistente</span>
+          </button>
+          <button class="menu-btn" onclick="showSection('sintomas',event)">
+            <span class="menu-icon">📝</span> <span>Registrar Síntomas</span>
+          </button>
+          <button class="menu-btn" onclick="showSection('medicamentos',event)">
+            <span class="menu-icon">💊</span> <span>Mis Medicamentos</span>
+          </button>
+          <button class="menu-btn" onclick="showSection('informacion',event)">
+            <span class="menu-icon">📚</span> <span>Información</span>
+          </button>
+          <button class="menu-btn" onclick="showSection('reporte',event)">
+            <span class="menu-icon">📊</span> <span>Mi Reporte</span>
+          </button>
+        </nav>
+
+        <button class="menu-btn btn-logout" onclick="cerrarSesion()">
+          <span class="menu-icon">👋</span> <span>Cerrar Sesión</span>
+        </button>
+      </div>
+
+      <div class="main-area">
+        <div class="header">
+          <h1>👋 ¡Hola de nuevo!</h1>
+          <span class="status-badge status-normal" id="statusBadge">
+            ✅ Recuperación Normal
+          </span>
+        </div>
+
+        <div class="content">
+          <div id="chat-section" class="content-section active">
+            <div class="chat-container">
+              <div class="chat-messages" id="chatMessages"></div>
+
+              <div class="quick-actions">
+                <button
+                  class="quick-btn"
+                  onclick="quickMessage('¿Puedo bañarme?')"
+                >
+                  🚿 Bañarme
+                </button>
+                <button
+                  class="quick-btn"
+                  onclick="quickMessage('¿Qué puedo comer?')"
+                >
+                  🍎 Comida
+                </button>
+                <button
+                  class="quick-btn"
+                  onclick="quickMessage('¿Puedo hacer ejercicio?')"
+                >
+                  🏃‍♂️ Ejercicio
+                </button>
+                <button
+                  class="quick-btn"
+                  onclick="quickMessage('Tengo mucho dolor')"
+                >
+                  😫 Dolor
+                </button>
+                <button
+                  class="quick-btn"
+                  onclick="quickMessage('¿Cómo curo la herida?')"
+                >
+                  🩹 Herida
+                </button>
+              </div>
+
+              <div class="chat-input-area">
+                <input
+                  type="text"
+                  id="messageInput"
+                  placeholder="Escribe tu mensaje aquí..."
+                  onkeypress="handleKeyPress(event)"
+                />
+                <button class="btn-primary" onclick="sendMessage()">
+                  <span>Enviar</span> ➤
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div id="sintomas-section" class="content-section">
+            <div class="panel-card">
+              <h3>📝 Registro Diario de Síntomas</h3>
+
+              <div class="pain-container">
+                <label>Nivel de Dolor</label>
+                <div class="pain-value"><span id="painValue">3</span>/10</div>
+                <div class="pain-faces">
+                  <span>😊</span><span>😐</span><span>😫</span>
+                </div>
+                <input
+                  type="range"
+                  class="pain-slider"
+                  id="painSlider"
+                  min="0"
+                  max="10"
+                  value="3"
+                  oninput="updatePainValue(this.value)"
+                />
+              </div>
+
+              <div class="form-group">
+                <label>🌡️ Temperatura (°C):</label>
+                <input type="number" step="0.1" id="tempInput" value="36.8" />
+              </div>
+
+              <div class="form-group">
+                <label>🤔 ¿Cómo te sientes hoy? (Selecciona varios)</label>
+                <div class="sintomas-grid">
+                  <div class="check-card">
+                    <input type="checkbox" value="bien" id="s1" /><label
+                      for="s1"
+                      >😊 Me siento bien</label
+                    >
+                  </div>
+                  <div class="check-card">
+                    <input type="checkbox" value="cansado" id="s2" /><label
+                      for="s2"
+                      >😴 Cansado/Fatigado</label
+                    >
+                  </div>
+                  <div class="check-card">
+                    <input type="checkbox" value="nauseas" id="s3" /><label
+                      for="s3"
+                      >🤢 Náuseas</label
+                    >
+                  </div>
+                  <div class="check-card">
+                    <input type="checkbox" value="mareos" id="s4" /><label
+                      for="s4"
+                      >😵 Mareos</label
+                    >
+                  </div>
+                  <div class="check-card">
+                    <input type="checkbox" value="dolor_herida" id="s5" /><label
+                      for="s5"
+                      >🤕 Dolor en herida</label
+                    >
+                  </div>
+                  <div class="check-card">
+                    <input type="checkbox" value="fiebre" id="s6" /><label
+                      for="s6"
+                      >🔥 Sensación fiebre</label
+                    >
+                  </div>
+                  <div class="check-card">
+                    <input type="checkbox" value="zona_roja" id="s7" /><label
+                      for="s7"
+                      >🔴 Herida Roja</label
+                    >
+                  </div>
+                  <div class="check-card">
+                    <input type="checkbox" value="pus" id="s8" /><label for="s8"
+                      >💧 Supuración/Pus</label
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>💬 Observaciones adicionales:</label>
+                <textarea
+                  id="observaciones"
+                  rows="3"
+                  placeholder="Describe cualquier otra molestia..."
+                ></textarea>
+              </div>
+
+              <button
+                class="btn-primary"
+                style="width: 100%; justify-content: center; padding: 18px"
+                onclick="guardarSintomas(this)"
+              >
+                💾 Guardar Registro
+              </button>
+            </div>
+          </div>
+
+          <div id="medicamentos-section" class="content-section">
+            <div class="panel-card">
+              <h3>💊 Mis Medicamentos</h3>
+              <div id="listaMedicamentosPanel"></div>
+
+              <div style="margin-top: 40px; text-align: center">
+                <h4 style="color: var(--text-secondary)">
+                  📈 Adherencia al Tratamiento
+                </h4>
+                <div
+                  style="
+                    background: #e9ecef;
+                    height: 20px;
+                    border-radius: 10px;
+                    margin: 15px 0;
+                    overflow: hidden;
+                  "
+                >
+                  <div
+                    id="adherenciaBar"
+                    style="
+                      width: 95%;
+                      height: 100%;
+                      background: var(--secondary-green);
+                      transition: width 1s;
+                    "
+                  ></div>
+                </div>
+                <p
+                  style="
+                    font-size: 1.5em;
+                    font-weight: 700;
+                    color: var(--primary-dark);
+                  "
+                >
+                  <span id="adherenciaPercent">95</span>% ✅
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div id="informacion-section" class="content-section">
+            <div class="panel-card">
+              <h3>📚 Información Médica</h3>
+              <div id="infoMedica">
+                <p style="text-align: center; color: gray">
+                  ⏳ Cargando información...
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div id="reporte-section" class="content-section">
+            <div class="panel-card">
+              <h3>📊 Reporte de Evolución</h3>
+              <div id="reporteContent">
+                <p style="text-align: center; color: gray">
+                  ⏳ Generando reporte...
+                </p>
+              </div>
+              <button class="print-btn" onclick="window.print()">
+                🖨️ Imprimir Reporte Oficial
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      let pacienteData = null;
+
+      document.addEventListener("DOMContentLoaded", () => {
+        const data = sessionStorage.getItem("paciente_actual");
+        if (!data) {
+          alert("⛔ Debes iniciar sesión");
+          window.location.href = "/";
+          return;
+        }
+        pacienteData = JSON.parse(data);
+
+        // Calcular días post alta
+        const alta = new Date(pacienteData.fecha_alta);
+        const hoy = new Date();
+        pacienteData.dias_post_alta = Math.max(
+          1,
+          Math.ceil((hoy - alta) / 86400000)
+        );
+
+        mostrarInfoPaciente();
+        inicializarChat();
+        cargarMedicamentos();
+      });
+
+      function mostrarInfoPaciente() {
+        const cirugias = {
+          muneca: "✋ Fractura de Muñeca",
+          clavicula: "🦴 Fractura de Clavícula",
+          tobillo: "🦶 Fractura de Tobillo",
+          hombro: "💪 Fractura de Hombro",
+        };
+        const tipo = pacienteData.cirugia_tipo || "general";
+
+        document.getElementById(
+          "nombreCompleto"
+        ).textContent = `${pacienteData.nombres} ${pacienteData.apellidos}`;
+        document.getElementById("edadPaciente").textContent = pacienteData.edad;
+        document.getElementById("codigoAcceso").textContent =
+          pacienteData.codigo_acceso || "——";
+        document.getElementById("fechaAltaPaciente").textContent =
+          pacienteData.fecha_alta;
+        document.getElementById("diasPostAlta").textContent =
+          pacienteData.dias_post_alta;
+        document.getElementById("cirugiaBadge").textContent =
+          cirugias[tipo] || "🏥 Cirugía General";
+      }
+
+      function inicializarChat() {
+        const saludos = {
+          muneca:
+            "Estoy especializado en recuperación de muñeca ✋. Eleva el brazo y mueve los dedos suavemente.",
+          clavicula:
+            "Para clavícula 🦴: usa el cabestrillo y evita levantar peso con ese brazo.",
+          tobillo:
+            "En tobillo 🦶: eleva el pie, aplica hielo y NO apoyes peso hasta autorización médica.",
+          hombro:
+            "En hombro 💪: el dolor inicial es normal. Inicia movimientos suaves pronto.",
+        };
+        const msg =
+          saludos[pacienteData.cirugia_tipo] ||
+          "Estoy aquí para ayudarte en tu recuperación.";
+
+        setTimeout(() => {
+          addAssistantMessage(
+            `¡Hola <b>${
+              pacienteData.nombres.split(" ")[0]
+            }</b>! 👋<br><br>${msg}<br><br>¿Cómo te sientes hoy?`,
+            true
+          );
+        }, 500);
+      }
+
+      async function llamarOrquestador(accion, datosExtra = {}) {
+        try {
+          const respuesta = await fetch("/api/orquestador", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              accion,
+              paciente: pacienteData,
+              ...datosExtra,
+            }),
+          });
+          if (!respuesta.ok) throw new Error("Error de red");
+          return await respuesta.json();
+        } catch (err) {
+          console.error(err);
+          addAssistantMessage(
+            "⚠️ Lo siento, no pude conectar con el servidor. Intenta de nuevo."
+          );
+          return null;
+        }
+      }
+
+      // === CHAT LOGIC ===
+      async function sendMessage() {
+        const input = document.getElementById("messageInput");
+        const msg = input.value.trim();
+        if (!msg) return;
+
+        addUserMessage(msg);
+        input.value = "";
+        const typing = addAssistantMessage(
+          "<i>⏳ Escribiendo...</i>",
+          true,
+          true
+        );
+
+        const data = await llamarOrquestador("enviar_chat", { mensaje: msg });
+        typing.remove();
+
+        if (data) {
+          addAssistantMessage(data.html, true);
+          if (data.tipo === "alerta") actualizarEstadoPanel("alerta");
+        }
+      }
+
+      function quickMessage(m) {
+        document.getElementById("messageInput").value = m;
+        sendMessage();
+      }
+      function handleKeyPress(e) {
+        if (e.key === "Enter") sendMessage();
+      }
+      function addUserMessage(text) {
+        const c = document.getElementById("chatMessages");
+        const t = new Date().toLocaleTimeString("es-ES", {
+          hour: "2-digit",
+          minute: "2-digit",
+        });
+        c.innerHTML += `<div class="message user"><div class="avatar">👤</div><div><div class="message-bubble">${text}</div><div class="message-time">${t}</div></div></div>`;
+        c.scrollTop = c.scrollHeight;
+      }
+      function addAssistantMessage(text, esHTML = false, escribiendo = false) {
+        const c = document.getElementById("chatMessages");
+        const t = new Date().toLocaleTimeString("es-ES", {
+          hour: "2-digit",
+          minute: "2-digit",
+        });
+        const bubble = document.createElement("div");
+        bubble.className = "message assistant";
+        bubble.innerHTML = `<div class="avatar">🤖</div><div><div class="message-bubble">${
+          esHTML ? text : text.replace(/\n/g, "<br>")
+        }</div>${
+          escribiendo ? "" : `<div class="message-time">${t}</div>`
+        }</div>`;
+        c.appendChild(bubble);
+        c.scrollTop = c.scrollHeight;
+        return bubble;
+      }
+
+      // === SÍNTOMAS (ACTUALIZADO PARA USAR CHECKBOXES) ===
+      function updatePainValue(v) {
+        document.getElementById("painValue").textContent = v;
+      }
+
+      async function guardarSintomas(btn) {
+        const dolor = document.getElementById("painSlider").value;
+        const temp = document.getElementById("tempInput").value;
+        const obs = document.getElementById("observaciones").value;
+
+        // RECOGER VALORES DE LOS CHECKBOXES SELECCIONADOS
+        const checkboxes = document.querySelectorAll(
+          ".sintomas-grid input:checked"
+        );
+        const sintomasSeleccionados = Array.from(checkboxes).map(
+          (c) => c.value
+        );
+
+        btn.disabled = true;
+        btn.innerHTML = "⏳ Guardando...";
+
+        const data = await llamarOrquestador("registrar_sintomas", {
+          dolor: parseInt(dolor),
+          temperatura: parseFloat(temp),
+          sintomas: sintomasSeleccionados, // Enviamos el array
+          observaciones: obs,
+        });
+
+        btn.disabled = false;
+        btn.innerHTML = "💾 Guardar Registro";
+
+        if (data) {
+          if (data.status === "alerta") actualizarEstadoPanel("alerta");
+          else actualizarEstadoPanel("normal");
+          showSection("chat", null);
+          addAssistantMessage(
+            `✅ <b>Registro guardado.</b><br>${data.mensaje_ia}`,
+            true
+          );
+        }
+      }
+
+      // === MEDICAMENTOS (ACTUALIZADO) ===
+      function cargarMedicamentos() {
+        const c = document.getElementById("listaMedicamentosPanel");
+        if (pacienteData.medicamentos?.length > 0) {
+          c.innerHTML = pacienteData.medicamentos
+            .map(
+              (m, i) => `
+              <div class="medicamento-item">
+                  <div style="display:flex; align-items:center;">
+                    <div class="med-icon">💊</div>
+                    <div class="med-info"><strong>${m.nombre} ${m.dosis}</strong><br><small style="color:var(--text-secondary)">⏰ Cada ${m.frecuencia_horas}h × ${m.duracion_dias} días</small></div>
+                  </div>
+                  <button class="btn-primary" style="padding:10px 20px; font-size:0.9em;" id="btn-med-${i}" onclick="registrarToma(${i}, '${m.nombre}', ${m.frecuencia_horas})">✅ Tomar</button>
+              </div>`
+            )
+            .join("");
+        } else {
+          c.innerHTML =
+            "<p style='text-align:center; padding:20px;'>✅ No tienes medicamentos pendientes.</p>";
+        }
+      }
+
+      async function registrarToma(i, nombre, freq) {
+        const btn = document.getElementById(`btn-med-${i}`);
+        if (!confirm(`¿Confirmar toma de ${nombre}?`)) return;
+
+        btn.disabled = true;
+        btn.textContent = "⏳...";
+
+        const data = await llamarOrquestador("registrar_toma_medicina", {
+          med_nombre: nombre,
+          frecuencia: freq,
+        });
+
+        if (data) {
+          mostrarNotificacion(data.mensaje_humano || "✅ ¡Toma registrada!");
+          btn.textContent = "👍 Listo";
+          const p = parseInt(
+            document.getElementById("adherenciaPercent").textContent
+          );
+          const nuevoP = Math.min(100, p + 3);
+          document.getElementById("adherenciaPercent").textContent = nuevoP;
+          document.getElementById("adherenciaBar").style.width = nuevoP + "%";
+        } else {
+          btn.disabled = false;
+          btn.textContent = "✅ Tomar";
+        }
+      }
+
+      // === NAVEGACIÓN ===
+      async function cargarInformacionMedica() {
+        const c = document.getElementById("infoMedica");
+        const data = await llamarOrquestador("obtener_info_rag");
+        if (data) c.innerHTML = data.html;
+      }
+
+      async function cargarReporte() {
+        const c = document.getElementById("reporteContent");
+        document.getElementById("reporteContent").innerHTML =
+          "<p style='text-align: center; color: gray'>⏳ Generando reporte...</p>";
+        const data = await llamarOrquestador("generar_reporte");
+        if (data) c.innerHTML = data.html;
+      }
+
+      function showSection(s, e) {
+        document
+          .querySelectorAll(".content-section")
+          .forEach((x) => x.classList.remove("active"));
+        document
+          .querySelectorAll(".menu-btn")
+          .forEach((x) => x.classList.remove("active"));
+        document.getElementById(s + "-section").classList.add("active");
+        if (e) e.currentTarget.classList.add("active");
+
+        if (s === "informacion") cargarInformacionMedica();
+        if (s === "reporte") cargarReporte();
+      }
+
+      function actualizarEstadoPanel(estado) {
+        const b = document.getElementById("statusBadge");
+        if (estado === "alerta") {
+          b.innerHTML = "⚠️ Requiere Atención";
+          b.className = "status-badge status-alerta";
+        } else {
+          b.innerHTML = "✅ Recuperación Normal";
+          b.className = "status-badge status-normal";
+        }
+      }
+
+      function mostrarNotificacion(msg) {
+        const n = document.createElement("div");
+        n.innerHTML = msg.replace(/\n/g, "<br>");
+        n.style.cssText = `position:fixed; top:20px; left:50%; transform:translateX(-50%); background: rgba(30, 30, 30, 0.95); color:white; padding:15px 30px; border-radius:30px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); z-index:10000; font-size:1.1em; font-weight:600; text-align:center; animation: slideDown 0.3s ease-out; display:flex; align-items:center; gap:10px;`;
+        document.body.appendChild(n);
+        setTimeout(() => {
+          n.style.opacity = "0";
+          n.style.transform = "translateX(-50%) translateY(-20px)";
+        }, 3000);
+        setTimeout(() => n.remove(), 3500);
+      }
+
+      function cerrarSesion() {
+        mostrarNotificacion("👋 Cerrando sesión...");
+        setTimeout(() => {
+          sessionStorage.clear();
+          window.location.href = "/";
+        }, 1200);
+      }
+    </script>
+    <style>
+      @keyframes slideDown {
+        from {
+          transform: translateX(-50%) translateY(-20px);
+          opacity: 0;
+        }
+        to {
+          transform: translateX(-50%) translateY(0);
+          opacity: 1;
+        }
+      }
+    </style>
+  </body>
+</html>

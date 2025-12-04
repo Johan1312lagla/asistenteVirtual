@@ -1,0 +1,22 @@
+{
+    "nombres": "JOHANN",
+    "apellidos": "LAGLA",
+    "cedula": "0551196702",
+    "edad": 35,
+    "telefono_emergencia": "+593983066165",
+    "diagnostico": "Cirugía de fractura de tobillo",
+    "fecha_alta": "2025-12-02",
+    "cirugia_tipo": "tobillo",
+    "medicamentos": [
+        {
+            "nombre": "amoxilina",
+            "dosis": "500 mg",
+            "frecuencia_horas": 8,
+            "duracion_dias": 7
+        }
+    ],
+    "codigo_acceso": "HC2829",
+    "fecha_registro": "2025-12-02T02:43:25.840841",
+    "historial_sintomas": [],
+    "historial_tomas": []
+}

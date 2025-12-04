@@ -1,0 +1,60 @@
+{
+    "nombres": "JOHANN",
+    "apellidos": "LAGLA",
+    "cedula": "0551196702",
+    "edad": 25,
+    "telefono_emergencia": "+593983066165",
+    "diagnostico": "Cirugía de fractura de muñeca",
+    "fecha_alta": "2025-12-02",
+    "cirugia_tipo": "muneca",
+    "medicamentos": [
+        {
+            "nombre": "amoxilina",
+            "dosis": "500 mg",
+            "frecuencia_horas": 8,
+            "duracion_dias": 7
+        },
+        {
+            "nombre": "ibuprofeno",
+            "dosis": "400 mg",
+            "frecuencia_horas": 8,
+            "duracion_dias": 5
+        }
+    ],
+    "codigo_acceso": "HC2071",
+    "fecha_registro": "2025-12-02T04:23:49.097221",
+    "historial_sintomas": [
+        {
+            "fecha": "2025-12-02 04:25",
+            "dolor": 3,
+            "temperatura": 36.8,
+            "sintomas_seleccionados": [
+                "cansado",
+                "fiebre"
+            ],
+            "observaciones": "Me pica la mano "
+        },
+        {
+            "fecha": "2025-12-02 04:27",
+            "dolor": 8,
+            "temperatura": 39.5,
+            "sintomas_seleccionados": [
+                "cansado",
+                "fiebre"
+            ],
+            "observaciones": "estoy caliente "
+        }
+    ],
+    "historial_tomas": [
+        {
+            "fecha": "2025-12-02 04:25",
+            "medicamento": "amoxilina",
+            "accion": "TOMADO ✅"
+        },
+        {
+            "fecha": "2025-12-02 04:25",
+            "medicamento": "ibuprofeno",
+            "accion": "TOMADO ✅"
+        }
+    ]
+}

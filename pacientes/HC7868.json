@@ -1,0 +1,62 @@
+{
+    "nombres": "Juan",
+    "apellidos": "Lopez",
+    "cedula": "0551196702",
+    "edad": 35,
+    "telefono_emergencia": "+593983066165",
+    "diagnostico": "Cirugía de fractura de muñeca",
+    "fecha_alta": "2025-12-03",
+    "cirugia_tipo": "muneca",
+    "medicamentos": [
+        {
+            "nombre": "Amoxilina",
+            "dosis": "500 mg",
+            "frecuencia_horas": 8,
+            "duracion_dias": 5
+        },
+        {
+            "nombre": "Ibuprofeno",
+            "dosis": "400 mg",
+            "frecuencia_horas": 8,
+            "duracion_dias": 5
+        }
+    ],
+    "codigo_acceso": "HC7868",
+    "fecha_registro": "2025-12-03T18:09:50.179071",
+    "historial_sintomas": [
+        {
+            "fecha": "2025-12-03 18:29",
+            "dolor": 3,
+            "temperatura": 36.8,
+            "sintomas_seleccionados": [
+                "cansado",
+                "mareos",
+                "zona_roja"
+            ],
+            "observaciones": "Me pica la mano "
+        },
+        {
+            "fecha": "2025-12-03 18:32",
+            "dolor": 10,
+            "temperatura": 36.8,
+            "sintomas_seleccionados": [
+                "cansado",
+                "mareos",
+                "zona_roja"
+            ],
+            "observaciones": "Me pica la mano "
+        }
+    ],
+    "historial_tomas": [
+        {
+            "fecha": "2025-12-03 18:28",
+            "medicamento": "Amoxilina",
+            "accion": "TOMADO ✅"
+        },
+        {
+            "fecha": "2025-12-03 18:28",
+            "medicamento": "Ibuprofeno",
+            "accion": "TOMADO ✅"
+        }
+    ]
+}

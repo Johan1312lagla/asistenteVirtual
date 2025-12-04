@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Acceso Paciente - CareCompanion</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-XXXXXXXXXX");
+    </script>
+
+    <style>
+      :root {
+        --primary-gradient: linear-gradient(135deg, #0067a3 0%, #004a7c 100%);
+        --accent-color: #4dabf5;
+        --bg-color: #f0f2f5;
+        --card-bg: #ffffff;
+        --text-main: #2c3e50;
+        --text-light: #6c757d;
+        --danger: #ff4757;
+        --shadow-soft: 0 10px 40px rgba(0, 74, 124, 0.1);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        background-color: var(--bg-color);
+        /* Patrón de fondo sutil */
+        background-image: radial-gradient(#dfe6e9 1px, transparent 1px);
+        background-size: 20px 20px;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+        color: var(--text-main);
+      }
+
+      .login-container {
+        background: var(--card-bg);
+        border-radius: 24px;
+        padding: 50px 40px;
+        max-width: 420px;
+        width: 100%;
+        box-shadow: var(--shadow-soft);
+        animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        border: 1px solid rgba(255, 255, 255, 0.8);
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      @keyframes popIn {
+        from {
+          opacity: 0;
+          transform: scale(0.95) translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1) translateY(0);
+        }
+      }
+
+      /* Decoración superior */
+      .login-container::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 6px;
+        background: var(--primary-gradient);
+      }
+
+      .logo-icon {
+        font-size: 4em;
+        margin-bottom: 10px;
+        display: inline-block;
+        filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.1));
+      }
+
+      h1 {
+        color: #004a7c;
+        font-size: 1.8em;
+        font-weight: 700;
+        margin-bottom: 5px;
+      }
+
+      p.subtitle {
+        color: var(--text-light);
+        font-size: 0.95em;
+        margin-bottom: 35px;
+      }
+
+      .input-wrapper {
+        position: relative;
+        margin-bottom: 25px;
+      }
+
+      .codigo-icon {
+        position: absolute;
+        left: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 1.5em;
+        z-index: 1;
+      }
+
+      .codigo-input {
+        width: 100%;
+        padding: 18px 20px 18px 60px;
+        border: 2px solid #e9ecef;
+        border-radius: 16px;
+        font-size: 1.4em;
+        font-weight: 600;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: #333;
+        background: #f8f9fa;
+        transition: all 0.3s ease;
+        font-family: "Courier New", monospace;
+      }
+
+      .codigo-input:focus {
+        outline: none;
+        border-color: var(--accent-color);
+        background: white;
+        box-shadow: 0 0 0 4px rgba(77, 171, 245, 0.15);
+      }
+      .codigo-input::placeholder {
+        color: #adb5bd;
+        letter-spacing: 1px;
+        font-family: "Poppins", sans-serif;
+        font-size: 0.8em;
+      }
+
+      .btn-primary {
+        width: 100%;
+        padding: 18px;
+        background: var(--primary-gradient);
+        color: white;
+        border: none;
+        border-radius: 16px;
+        font-size: 1.1em;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+        box-shadow: 0 8px 20px rgba(0, 103, 163, 0.25);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 25px rgba(0, 103, 163, 0.35);
+      }
+
+      .help-text {
+        margin-top: 25px;
+        font-size: 0.85em;
+        color: var(--text-light);
+        background: #f1f3f5;
+        padding: 12px;
+        border-radius: 10px;
+      }
+
+      /* Estados */
+      .loading,
+      .error-message {
+        display: none;
+        margin-top: 20px;
+      }
+
+      .spinner {
+        width: 30px;
+        height: 30px;
+        border: 3px solid #f3f3f3;
+        border-top: 3px solid var(--accent-color);
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+        margin: 0 auto 10px;
+      }
+      @keyframes spin {
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      .error-message {
+        background: #fff5f5;
+        color: var(--danger);
+        padding: 12px;
+        border-radius: 12px;
+        font-size: 0.9em;
+        border: 1px solid #ffc9c9;
+        animation: shake 0.4s ease-in-out;
+      }
+      @keyframes shake {
+        0%,
+        100% {
+          transform: translateX(0);
+        }
+        25% {
+          transform: translateX(-5px);
+        }
+        75% {
+          transform: translateX(5px);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="login-container">
+      <div class="logo-icon">🏥</div>
+      <h1>CareCompanion</h1>
+      <p class="subtitle">Tu asistente de recuperación personal</p>
+
+      <div id="loginFormContainer">
+        <form id="loginForm" onsubmit="return validarCodigo(event)">
+          <div class="input-wrapper">
+            <span class="codigo-icon">🎫</span>
+            <input
+              type="text"
+              id="codigoInput"
+              class="codigo-input"
+              placeholder="HC-0000"
+              maxlength="6"
+              required
+              autocomplete="off"
+            />
+          </div>
+
+          <button type="submit" class="btn-primary">
+            <span>Ingresar</span> 🚀
+          </button>
+        </form>
+
+        <div class="help-text">
+          💡 <strong>Tip:</strong> Tu código se encuentra en tu hoja de alta o
+          ticket de registro.
+        </div>
+      </div>
+
+      <div id="loading" class="loading">
+        <div class="spinner"></div>
+        <p style="font-size: 0.9em; color: var(--text-light)">
+          Conectando con el asistente...
+        </p>
+      </div>
+
+      <div id="errorMessage" class="error-message"></div>
+    </div>
+
+    <script>
+      // 1. Formato Automático (HC-xxxx)
+      const input = document.getElementById("codigoInput");
+
+      input.addEventListener("input", function (e) {
+        let value = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, "");
+
+        // Si el usuario escribe números directo, agregamos HC
+        if (value.length > 0 && !value.startsWith("H")) {
+          // Si empieza con número, asumimos que falta el prefijo
+          if (!isNaN(value[0])) {
+            value = "HC" + value;
+          }
+        }
+        e.target.value = value.substring(0, 6);
+      });
+
+      // 2. Lógica de Login (Conectada a app.py)
+      async function validarCodigo(event) {
+        event.preventDefault();
+
+        const codigo = input.value.trim().toUpperCase();
+        const errorMsg = document.getElementById("errorMessage");
+        const formContainer = document.getElementById("loginFormContainer");
+        const loading = document.getElementById("loading");
+
+        // Reiniciar estados
+        errorMsg.style.display = "none";
+
+        // Validación local simple
+        if (codigo.length < 4) {
+          mostrarError("❌ El código parece incompleto.");
+          return;
+        }
+
+        // Mostrar carga
+        formContainer.style.display = "none";
+        loading.style.display = "block";
+
+        try {
+          // --- CONEXIÓN AL BACKEND (P10 en app.py) ---
+          const respuestaAPI = await fetch("/api/orquestador", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              accion: "validar_codigo_login",
+              codigo: codigo,
+            }),
+          });
+
+          const dataJSON = await respuestaAPI.json();
+
+          if (dataJSON.status === "ok") {
+            // ¡ÉXITO!
+            // Guardamos la sesión para que panel_paciente.html funcione
+            sessionStorage.setItem("codigo_paciente", codigo);
+            sessionStorage.setItem(
+              "paciente_actual",
+              JSON.stringify(dataJSON.pacienteData)
+            );
+
+            // Redirigir
+            window.location.href = "/panel";
+          } else {
+            // ERROR DEL SERVIDOR
+            throw new Error(dataJSON.mensaje || "Código no encontrado.");
+          }
+        } catch (error) {
+          console.error("Error:", error);
+          // Restaurar formulario y mostrar error
+          loading.style.display = "none";
+          formContainer.style.display = "block";
+
+          let textoError = error.message;
+          if (error.message.includes("fetch"))
+            textoError = "Error de conexión con el servidor 🔌";
+
+          mostrarError(`🚫 ${textoError}`);
+        }
+      }
+
+      function mostrarError(msg) {
+        const div = document.getElementById("errorMessage");
+        div.textContent = msg;
+        div.style.display = "block";
+        // Vibrar celular si es posible (UX detalle)
+        if (navigator.vibrate) navigator.vibrate(200);
+      }
+
+      // Auto-focus al entrar
+      document.addEventListener("DOMContentLoaded", () => input.focus());
+    </script>
+  </body>
+</html>

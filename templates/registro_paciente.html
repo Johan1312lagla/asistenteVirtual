@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Registro de Paciente - CareCompanion</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-XXXXXXXXXX");
+    </script>
+
+    <style>
+      :root {
+        --primary-gradient: linear-gradient(135deg, #0067a3 0%, #004a7c 100%);
+        --secondary-gradient: linear-gradient(135deg, #28a745 0%, #218838 100%);
+        --accent-color: #4dabf5;
+        --bg-color: #f0f2f5;
+        --card-bg: #ffffff;
+        --text-main: #2c3e50;
+        --text-light: #6c757d;
+        --border-radius: 16px;
+        --shadow-soft: 0 10px 30px rgba(0, 74, 124, 0.08);
+        --shadow-hover: 0 15px 35px rgba(0, 74, 124, 0.15);
+        --input-bg: #f8f9fa;
+        --danger: #ff4757;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        background-color: var(--bg-color);
+        background-image: radial-gradient(#dfe6e9 1px, transparent 1px);
+        background-size: 20px 20px;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 40px 20px;
+        color: var(--text-main);
+      }
+
+      .registro-container {
+        background: var(--card-bg);
+        border-radius: var(--border-radius);
+        padding: 0;
+        max-width: 800px;
+        width: 100%;
+        box-shadow: var(--shadow-soft);
+        animation: slideUp 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.5);
+      }
+
+      @keyframes slideUp {
+        from {
+          opacity: 0;
+          transform: translateY(40px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* HEADER */
+      .header-registro {
+        background: var(--primary-gradient);
+        padding: 40px 30px;
+        text-align: center;
+        color: white;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .header-registro::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(
+          circle,
+          rgba(255, 255, 255, 0.1) 10%,
+          transparent 10%
+        );
+        background-size: 20px 20px;
+        opacity: 0.3;
+        transform: rotate(30deg);
+      }
+
+      .header-registro .logo {
+        font-size: 3.5em;
+        margin-bottom: 10px;
+        filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.2));
+        animation: pulse 2s infinite;
+      }
+
+      @keyframes pulse {
+        0% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.05);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+
+      .header-registro h1 {
+        font-size: 2.2em;
+        font-weight: 700;
+        margin-bottom: 5px;
+        letter-spacing: -0.5px;
+      }
+      .header-registro p {
+        font-weight: 300;
+        opacity: 0.9;
+        font-size: 1.1em;
+      }
+
+      /* FORM BODY */
+      #formulario-registro {
+        padding: 40px;
+      }
+
+      .section-title {
+        color: #004a7c;
+        margin: 30px 0 20px 0;
+        font-size: 1.25em;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #e9ecef;
+      }
+
+      .section-icon {
+        background: #e3f2fd;
+        color: #0067a3;
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        font-size: 1.1em;
+      }
+
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 25px;
+      }
+
+      .form-group {
+        margin-bottom: 20px;
+        position: relative;
+      }
+
+      .form-group label {
+        display: block;
+        color: var(--text-main);
+        font-weight: 500;
+        margin-bottom: 8px;
+        font-size: 0.9em;
+      }
+      .required {
+        color: var(--danger);
+      }
+
+      .form-group input,
+      .form-group select,
+      .form-group textarea {
+        width: 100%;
+        padding: 14px 16px;
+        border: 2px solid transparent;
+        border-radius: 12px;
+        background: var(--input-bg);
+        font-size: 1em;
+        transition: all 0.3s;
+        font-family: inherit;
+        color: #333;
+      }
+
+      .form-group input:focus,
+      .form-group select:focus {
+        outline: none;
+        background: white;
+        border-color: var(--accent-color);
+        box-shadow: 0 0 0 4px rgba(77, 171, 245, 0.15);
+      }
+
+      /* MEDICAMENTOS CARD STYLE */
+      .medicamentos-section {
+        background: #f8f9fa;
+        padding: 25px;
+        border-radius: 16px;
+        margin-bottom: 25px;
+        border: 1px dashed #ced4da;
+      }
+
+      .medicamento-item {
+        background: white;
+        padding: 25px;
+        border-radius: 12px;
+        margin-bottom: 20px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+        position: relative;
+        border-left: 5px solid var(--accent-color);
+        animation: fadeIn 0.4s ease;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .remove-medicamento-btn {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        background: #fff0f1;
+        color: var(--danger);
+        border: none;
+        padding: 8px 12px;
+        border-radius: 8px;
+        font-size: 0.85em;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+      .remove-medicamento-btn:hover {
+        background: var(--danger);
+        color: white;
+      }
+
+      .add-medicamento-btn {
+        width: 100%;
+        background: white;
+        border: 2px dashed #28a745;
+        color: #28a745;
+        padding: 15px;
+        border-radius: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+      }
+      .add-medicamento-btn:hover {
+        background: #e9f7ef;
+        transform: translateY(-2px);
+      }
+
+      /* INFO BOX */
+      .info-box {
+        background: #e3f2fd;
+        padding: 15px 20px;
+        border-radius: 12px;
+        margin-bottom: 25px;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        font-size: 0.9em;
+        color: #004a7c;
+      }
+
+      /* MAIN BUTTON */
+      .btn-primary {
+        background: var(--primary-gradient);
+        color: white;
+        border: none;
+        width: 100%;
+        padding: 18px;
+        border-radius: 12px;
+        font-size: 1.1em;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+        box-shadow: 0 8px 20px rgba(0, 103, 163, 0.3);
+      }
+      .btn-primary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 25px rgba(0, 103, 163, 0.4);
+      }
+
+      /* SUCCESS SCREEN */
+      .success-message {
+        display: none;
+        padding: 50px 40px;
+        text-align: center;
+        animation: fadeIn 0.5s;
+      }
+      .success-icon-container {
+        width: 80px;
+        height: 80px;
+        background: #d4edda;
+        color: #155724;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 40px;
+        margin: 0 auto 20px;
+        animation: pop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      }
+      @keyframes pop {
+        from {
+          transform: scale(0);
+        }
+        to {
+          transform: scale(1);
+        }
+      }
+
+      .codigo-paciente {
+        background: #f8f9fa;
+        padding: 25px;
+        border-radius: 16px;
+        margin: 30px auto;
+        border: 2px dashed #0067a3;
+        position: relative;
+        max-width: 400px;
+      }
+      .codigo-paciente::before,
+      .codigo-paciente::after {
+        content: "";
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        background: var(--card-bg);
+        border-radius: 50%;
+        top: 50%;
+        transform: translateY(-50%);
+      }
+      .codigo-paciente::before {
+        left: -12px;
+      }
+      .codigo-paciente::after {
+        right: -12px;
+      }
+
+      .codigo-valor {
+        font-family: "Courier New", monospace;
+        font-size: 2.5em;
+        font-weight: 800;
+        color: #004a7c;
+        letter-spacing: 4px;
+        display: block;
+        margin-top: 5px;
+      }
+
+      .action-buttons {
+        display: flex;
+        gap: 15px;
+        justify-content: center;
+        margin-top: 30px;
+      }
+      .btn-secondary {
+        background: white;
+        border: 1px solid #ced4da;
+        color: var(--text-main);
+        padding: 12px 20px;
+        border-radius: 10px;
+        cursor: pointer;
+        font-weight: 500;
+        transition: all 0.2s;
+      }
+      .btn-secondary:hover {
+        background: #f8f9fa;
+        transform: translateY(-2px);
+      }
+
+      /* LOADING */
+      .loading {
+        display: none;
+        padding: 60px;
+        text-align: center;
+      }
+      .spinner {
+        border: 4px solid #f3f3f3;
+        border-top: 4px solid var(--accent-color);
+        border-radius: 50%;
+        width: 50px;
+        height: 50px;
+        animation: spin 1s linear infinite;
+        margin: 0 auto 20px;
+      }
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      @media (max-width: 768px) {
+        .form-row {
+          grid-template-columns: 1fr;
+        }
+        .registro-container {
+          border-radius: 0;
+          min-height: 100vh;
+        }
+        body {
+          padding: 0;
+        }
+        .header-registro h1 {
+          font-size: 1.8em;
+        }
+        .action-buttons {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="registro-container">
+      <div class="header-registro">
+        <div class="logo">🏥</div>
+        <h1>CareCompanion</h1>
+        <p>Sistema Inteligente de Seguimiento Post-Alta</p>
+      </div>
+
+      <div id="formulario-registro">
+        <form id="registroForm" onsubmit="return registrarPaciente(event)">
+          <h3 class="section-title">
+            <span class="section-icon">👤</span> Datos Personales
+          </h3>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Nombres <span class="required">*</span></label>
+              <input
+                type="text"
+                id="nombres"
+                required
+                placeholder="Ej: María Alejandra"
+              />
+            </div>
+            <div class="form-group">
+              <label>Apellidos <span class="required">*</span></label>
+              <input
+                type="text"
+                id="apellidos"
+                required
+                placeholder="Ej: González López"
+              />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Cédula / DNI <span class="required">*</span></label>
+              <input
+                type="text"
+                id="cedula"
+                required
+                placeholder="Ej: 1234567890"
+              />
+            </div>
+            <div class="form-group">
+              <label>Edad <span class="required">*</span></label>
+              <input
+                type="number"
+                id="edad"
+                required
+                min="1"
+                max="120"
+                placeholder="Ej: 35"
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label
+              >📞 Teléfono de Emergencia <span class="required">*</span></label
+            >
+            <input
+              type="tel"
+              id="telefono"
+              required
+              placeholder="Ej: +593 99 123 4567"
+            />
+          </div>
+
+          <h3 class="section-title">
+            <span class="section-icon">🩺</span> Información Médica
+          </h3>
+
+          <div class="form-group">
+            <label
+              >Diagnóstico / Cirugía Realizada
+              <span class="required">*</span></label
+            >
+            <select id="diagnostico" required>
+              <option value="">-- Seleccione el diagnóstico --</option>
+              <option value="Cirugía de fractura de muñeca">
+                ✋ Cirugía de fractura de muñeca
+              </option>
+              <option value="Cirugía de fractura de clavícula">
+                🦴 Cirugía de fractura de clavícula
+              </option>
+              <option value="Cirugía de fractura de tobillo">
+                🦶 Cirugía de fractura de tobillo
+              </option>
+              <option
+                value="Cirugía de fractura de hombro (parte superior del brazo)"
+              >
+                💪 Cirugía de fractura de hombro
+              </option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label
+              >📅 Fecha de Alta Hospitalaria
+              <span class="required">*</span></label
+            >
+            <input type="date" id="fechaAlta" required />
+          </div>
+
+          <h3 class="section-title">
+            <span class="section-icon">💊</span> Prescripción Médica
+          </h3>
+
+          <div class="medicamentos-section">
+            <div id="listaMedicamentos">
+              <div class="medicamento-item" data-index="0">
+                <div class="form-group">
+                  <label>Nombre del Medicamento</label>
+                  <input
+                    type="text"
+                    class="med-nombre"
+                    placeholder="Ej: Amoxicilina"
+                    required
+                  />
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label>Dosis</label>
+                    <input
+                      type="text"
+                      class="med-dosis"
+                      placeholder="Ej: 500mg"
+                      required
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label>Frecuencia (horas)</label>
+                    <input
+                      type="number"
+                      class="med-frecuencia"
+                      placeholder="8"
+                      min="1"
+                      max="24"
+                      required
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label>Duración (días)</label>
+                    <input
+                      type="number"
+                      class="med-duracion"
+                      placeholder="7"
+                      min="1"
+                      max="90"
+                      required
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              class="add-medicamento-btn"
+              onclick="agregarMedicamento()"
+            >
+              <span>➕ Agregar Otro Medicamento</span>
+            </button>
+          </div>
+
+          <div class="info-box">
+            <span style="font-size: 1.5em">💡</span>
+            <div>
+              <strong>Importante:</strong> Verifique que los datos coincidan con
+              la hoja de alta. Estos datos configurarán al Asistente IA.
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary">
+            ✅ Finalizar Registro y Generar Acceso
+          </button>
+        </form>
+      </div>
+
+      <div id="loading" class="loading">
+        <div class="spinner"></div>
+        <h3>Procesando datos...</h3>
+        <p style="color: var(--text-light)">
+          Estamos configurando el perfil del paciente en la nube.
+        </p>
+      </div>
+
+      <div id="mensajeExito" class="success-message">
+        <div class="success-icon-container">✓</div>
+        <h2 style="color: #2c3e50; margin-bottom: 10px">¡Registro Exitoso!</h2>
+        <p style="color: var(--text-light)">
+          El paciente ya está activo en el sistema.
+        </p>
+
+        <div class="codigo-paciente">
+          <span
+            style="
+              text-transform: uppercase;
+              font-size: 0.8em;
+              letter-spacing: 1px;
+              color: #6c757d;
+            "
+            >Código de Acceso</span
+          >
+          <span id="codigoPaciente" class="codigo-valor">HC0001</span>
+        </div>
+
+        <p style="margin-bottom: 30px; font-size: 0.95em; color: #495057">
+          Entrega este código al paciente. Lo necesitará para ingresar a su
+          panel personal desde casa.
+        </p>
+
+        <div class="action-buttons">
+          <button onclick="imprimirCodigo()" class="btn-secondary">
+            🖨️ Imprimir Ticket
+          </button>
+          <button
+            onclick="nuevoRegistro()"
+            class="btn-primary"
+            style="width: auto"
+          >
+            ➕ Nuevo Paciente
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // =====================================================================
+      // 1. CONFIGURACIÓN INICIAL
+      // =====================================================================
+      let medicamentoCount = 1; // Contador para identificar cada medicamento agregado
+
+      // Configura la fecha de alta: máximo hoy y por defecto hoy
+      const today = new Date().toISOString().split("T")[0];
+      const fechaInput = document.getElementById("fechaAlta");
+      if (fechaInput) {
+        fechaInput.max = today;
+        fechaInput.value = today;
+      }
+
+      // =====================================================================
+      // 2. GESTIÓN DE MEDICAMENTOS (Agregar / Eliminar)
+      // =====================================================================
+      function agregarMedicamento() {
+        const lista = document.getElementById("listaMedicamentos");
+        const nuevoMed = document.createElement("div");
+        nuevoMed.className = "medicamento-item";
+        nuevoMed.setAttribute("data-index", medicamentoCount);
+
+        nuevoMed.innerHTML = `
+          <button type="button" class="remove-medicamento-btn" onclick="eliminarMedicamento(${medicamentoCount})">
+            🗑️ Eliminar
+          </button>
+          <div class="form-group">
+            <label>Nombre del Medicamento</label>
+            <input type="text" class="med-nombre" placeholder="Ej: Ibuprofeno" required>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Dosis</label>
+              <input type="text" class="med-dosis" placeholder="Ej: 400mg" required>
+            </div>
+            <div class="form-group">
+              <label>Frecuencia (horas)</label>
+              <input type="number" class="med-frecuencia" placeholder="8" min="1" max="24" required>
+            </div>
+            <div class="form-group">
+              <label>Duración (días)</label>
+              <input type="number" class="med-duracion" placeholder="5" min="1" max="90" required>
+            </div>
+          </div>
+        `;
+        lista.appendChild(nuevoMed);
+        medicamentoCount++;
+      }
+
+      function eliminarMedicamento(index) {
+        const item = document.querySelector(`[data-index="${index}"]`);
+        if (item && document.querySelectorAll(".medicamento-item").length > 1) {
+          item.remove();
+        } else {
+          alert("Debe registrar al menos un medicamento.");
+        }
+      }
+
+      // =====================================================================
+      // 3. REGISTRO DEL PACIENTE - FUNCIÓN PRINCIPAL
+      // =====================================================================
+      async function registrarPaciente(event) {
+        event.preventDefault(); // Evita el envío tradicional del formulario
+
+        // Validación básica del diagnóstico
+        const diagSelect = document.getElementById("diagnostico");
+        if (!diagSelect.value) {
+          alert("Por favor, seleccione el tipo de cirugía realizada.");
+          return false;
+        }
+
+        // Mostrar pantalla de carga
+        document.getElementById("formulario-registro").style.display = "none";
+        document.getElementById("loading").style.display = "block";
+
+        // ===================================================================
+        // 3.1 DETECCIÓN AUTOMÁTICA DEL TIPO DE CIRUGÍA (CLAVE DEL SISTEMA)
+        // ===================================================================
+        const diagnosticoTexto = diagSelect.value;
+        let cirugia_tipo = "general";
+
+        if (diagnosticoTexto.includes("muñeca")) cirugia_tipo = "muneca";
+        else if (diagnosticoTexto.includes("clavícula"))
+          cirugia_tipo = "clavicula";
+        else if (diagnosticoTexto.includes("tobillo")) cirugia_tipo = "tobillo";
+        else if (diagnosticoTexto.includes("hombro")) cirugia_tipo = "hombro";
+
+        // ===================================================================
+        // 3.2 CONSTRUCCIÓN DEL OBJETO DE DATOS DEL PACIENTE
+        // ===================================================================
+        const datosRegistro = {
+          nombres: document.getElementById("nombres").value.trim(),
+          apellidos: document.getElementById("apellidos").value.trim(),
+          cedula: document.getElementById("cedula").value.trim(),
+          edad: parseInt(document.getElementById("edad").value),
+          telefono_emergencia: document.getElementById("telefono").value.trim(),
+          diagnostico: diagnosticoTexto,
+          fecha_alta: document.getElementById("fechaAlta").value,
+          cirugia_tipo: cirugia_tipo,
+        };
+
+        // ===================================================================
+        // 3.3 RECOLECCIÓN DE TODOS LOS MEDICAMENTOS INGRESADOS
+        // ===================================================================
+        const medicamentos = [];
+        document.querySelectorAll(".medicamento-item").forEach((item) => {
+          medicamentos.push({
+            nombre: item.querySelector(".med-nombre").value.trim(),
+            dosis: item.querySelector(".med-dosis").value.trim(),
+            frecuencia_horas: parseInt(
+              item.querySelector(".med-frecuencia").value
+            ),
+            duracion_dias: parseInt(item.querySelector(".med-duracion").value),
+          });
+        });
+
+        // ===================================================================
+        // 3.4 ENVÍO AL BACKEND (app.py)
+        // ===================================================================
+        try {
+          const respuestaAPI = await fetch("/api/orquestador", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              accion: "registrar_paciente",
+              datos_paciente: datosRegistro,
+              medicamentos: medicamentos,
+              cirugia_tipo: cirugia_tipo,
+            }),
+          });
+
+          const dataJSON = await respuestaAPI.json();
+
+          // ===================================================================
+          // 3.5 RESPUESTA EXITOSA
+          // ===================================================================
+          if (dataJSON.status === "ok") {
+            const codigoGenerado = dataJSON.codigo_acceso;
+
+            // Ocultar carga y mostrar éxito
+            document.getElementById("loading").style.display = "none";
+            document.getElementById("mensajeExito").style.display = "block";
+            document.getElementById("codigoPaciente").textContent =
+              codigoGenerado;
+
+            // Google Analytics (opcional)
+            if (typeof gtag === "function") {
+              gtag("event", "registro_exitoso", {
+                cirugia_tipo: cirugia_tipo,
+                diagnostico: diagnosticoTexto,
+              });
+            }
+          } else {
+            throw new Error(
+              dataJSON.mensaje || "Error desconocido del servidor"
+            );
+          }
+        } catch (error) {
+          // ===================================================================
+          // 3.6 MANEJO DE ERRORES
+          // ===================================================================
+          console.error("Error al conectar con el servidor:", error);
+          alert(
+            "No se pudo conectar con el servidor.\nAsegúrate de que 'python app.py' esté corriendo."
+          );
+
+          // Volver al formulario
+          document.getElementById("loading").style.display = "none";
+          document.getElementById("formulario-registro").style.display =
+            "block";
+        }
+
+        return false;
+      }
+
+      // =====================================================================
+      // 4. IMPRIMIR CÓDIGO DE ACCESO
+      // =====================================================================
+      function imprimirCodigo() {
+        const codigo = document.getElementById("codigoPaciente").textContent;
+        const contenido = `
+          <html>
+            <head>
+              <title>Código CareCompanion</title>
+              <style>
+                body { font-family: 'Helvetica', sans-serif; text-align: center; padding: 40px; }
+                .ticket { border: 2px dashed #333; padding: 40px; max-width: 500px; margin: 0 auto; border-radius: 20px; }
+                h1 { color: #0067a3; margin: 0; }
+                .code { font-size: 60px; font-weight: bold; margin: 20px 0; color: #333; letter-spacing: 5px; }
+                .note { color: #666; font-size: 14px; margin-top: 20px; }
+              </style>
+            </head>
+            <body>
+              <div class="ticket">
+                <h1>CareCompanion 🏥</h1>
+                <p>Acceso Paciente</p>
+                <div class="code">${codigo}</div>
+                <div class="note">Ingrese este código en la aplicación web para iniciar su seguimiento.</div>
+              </div>
+            </body>
+          </html>`;
+
+        const ventana = window.open("", "", "width=600,height=600");
+        ventana.document.write(contenido);
+        ventana.document.close();
+        ventana.focus();
+        setTimeout(() => ventana.print(), 500);
+      }
+
+      // =====================================================================
+      // 5. NUEVO REGISTRO
+      // =====================================================================
+      function nuevoRegistro() {
+        location.reload();
+      }
+    </script>
+  </body>
+</html>

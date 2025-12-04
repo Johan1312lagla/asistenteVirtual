@@ -1,0 +1,31 @@
+{
+    "nombres": "JOHANN",
+    "apellidos": "LAGLA",
+    "cedula": "0551196702",
+    "edad": 36,
+    "telefono_emergencia": "+593983066165",
+    "diagnostico": "Cirugía de fractura de muñeca",
+    "fecha_alta": "2025-11-25",
+    "cirugia_tipo": "muneca",
+    "medicamentos": [
+        {
+            "nombre": "Amoxilina",
+            "dosis": "500mg",
+            "frecuencia_horas": 8,
+            "duracion_dias": 7
+        }
+    ],
+    "codigo_acceso": "HC7137",
+    "fecha_registro": "2025-11-26T21:15:47.833875",
+    "historial_sintomas": [
+        {
+            "fecha": "2025-11-26 23:39",
+            "dolor": 9,
+            "temperatura": 39.0,
+            "sintomas": [
+                "dolor_herida"
+            ],
+            "observaciones": "Me pica la mano "
+        }
+    ]
+}
